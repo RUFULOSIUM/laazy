@@ -106,9 +106,13 @@ class _PartialNode:
     
     # Attribute access
     def __getattr__(self, name):
+        result = self._execute()
         try:
-            return getattr(self._execute(), name)
+            return getattr(result, name)
         except AttributeError:
+            # Also try dict key access for convenience
+            if isinstance(result, dict) and name in result:
+                return result[name]
             raise AttributeError(f"'{self._node.name}' node result has no attribute '{name}'")
     
     def __repr__(self):
@@ -238,9 +242,13 @@ class Node:
 
     def __getattr__(self, name):
         # Delegate attribute access to the computed result (no args)
+        result = self.execute()
         try:
-            return getattr(self.execute(), name)
+            return getattr(result, name)
         except AttributeError:
+            # Also try dict key access for convenience
+            if isinstance(result, dict) and name in result:
+                return result[name]
             raise AttributeError(f"'{self.name}' node result has no attribute '{name}'")
 
     def __repr__(self):

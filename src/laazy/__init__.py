@@ -9,6 +9,7 @@ from .node import (
     get_node,
     nodes_with_tag,
     Node,
+    _NodeBuilder,
 )
 
 __all__ = [
@@ -20,5 +21,11 @@ __all__ = [
     "get_node",
     "nodes_with_tag",
     "Node",
+    "clear_registry",
 ]
 __version__ = "0.1.0"
+
+
+def clear_registry() -> None:
+    """Clear all registered nodes (useful for testing)."""
+    _NodeBuilder.clear()
