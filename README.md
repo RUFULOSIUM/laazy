@@ -335,6 +335,10 @@ Get a node by its registered name.
 
 Get all nodes that have the given tag.
 
+### `clear_registry() -> None`
+
+Clear all registered nodes (useful for testing).
+
 ### `Node` Class
 
 ```python
@@ -360,6 +364,7 @@ class Node:
     def __bool__(self) -> bool:        # Truthiness of result
     def __contains__(self, item):      # Membership test
     def __getattr__(self, name):       # Delegate to result
+    def __format__(self, spec):        # Format spec (e.g. f"{node:,.2f}")
     # + all arithmetic/comparison operators
 ```
 
@@ -370,7 +375,7 @@ class Node:
 3. **Memoized** – Each node computes at most once per execution (unless `nocache=True`)
 4. **Composable** – Nodes are first-class values; can be passed, stored, combined
 5. **Cycle-safe** – Detects cycles, allows opt-in with depth limit
-6. **Minimal API** – Core functions: `lazyexec`, `toplevel`, `reset_all`, `list_nodes`, `get_node`, `nodes_with_tag`
+6. **Minimal API** – Core functions: `lazyexec`, `toplevel`, `reset_all`, `list_nodes`, `get_node`, `nodes_with_tag`, `clear_registry`
 
 ## Limitations & Gotchas
 

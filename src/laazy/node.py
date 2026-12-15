@@ -118,6 +118,9 @@ class _PartialNode:
     def __repr__(self):
         return f"<PartialNode {self._node.name}{self._args} {self._kwargs}>"
 
+    def __format__(self, spec: str):
+        return format(self._execute(), spec)
+
 
 @dataclass(slots=True)
 class Node:
@@ -256,6 +259,9 @@ class Node:
             items = ", ".join(f"{k}: {v!r}" for k, v in self._cache.items())
             return f"<Node {self.name} cache={{{items}}}>"
         return f"<Node {self.name} (pending)>"
+
+    def __format__(self, spec: str):
+        return format(self.execute(), spec)
 
     def reset(self) -> None:
         """Clear all cached results for re-execution."""
